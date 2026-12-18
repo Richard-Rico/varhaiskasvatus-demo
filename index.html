@@ -1,0 +1,46 @@
+<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Varhaiskasvatuksen neuvonta | Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#142d34;font:1rem/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 20px 46px}header{background:#123139;color:white;border-radius:22px;padding:clamp(24px,5vw,56px);margin-bottom:20px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.35em 0;letter-spacing:-.04em}h2{font-size:1.25rem;margin:0 0 12px}p{margin:.5em 0 1em}.tag{display:inline-block;background:#d7eee6;color:#124536;border-radius:99px;padding:4px 12px;font-size:.9rem;font-weight:650}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid #d5e0df;border-radius:16px;padding:22px}button{font:inherit;cursor:pointer;border:1px solid #94aaa9;border-radius:8px;background:#fff;color:#123139;padding:9px 13px}button:hover{background:#e8f4ef}button.primary{background:#175c4b;color:white;border-color:#175c4b;width:100%;font-weight:700;margin-top:8px}.examples{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}textarea{width:100%;min-height:110px;resize:vertical;font:inherit;padding:12px;border:1px solid #69837e;border-radius:8px;margin-top:5px}label,summary{font-weight:650}summary{cursor:pointer}a{color:#145944;text-underline-offset:3px}aside{margin-top:18px}li{margin:5px 0}.muted{color:#405c60;font-size:.93rem}header .muted{color:#c8dadb}:focus-visible{outline:3px solid #a34a15;outline-offset:3px}@media(max-width:720px){.cols{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><span class="tag">Epävirallinen haastatteludemo</span><h1>Varhaiskasvatuksen neuvonta</h1><p>Rovaniemi · Kunnallisen päiväkotipaikan hakeminen</p><p class="muted">Julkisiin lähteisiin perustuva sääntöpohjainen prototyyppi. Ei kaupungin palvelu eikä tee päätöksiä.</p></header>
+<div class="cols"><section class="panel"><h2>Kysy hakemisesta</h2><form id="form"><label for="q">Kysymys suomeksi</label><textarea id="q" maxlength="400" required placeholder="Milloin päiväkotipaikkaa pitää hakea?"></textarea><p class="muted">Käytä kuvitteellista esimerkkiä. Älä syötä henkilötietoja.</p><div class="examples"><button type="button" data-q="Milloin päiväkotipaikkaa pitää hakea?">Tavallinen haku</button><button type="button" data-q="Sain yllättäen töitä. Milloin haen päiväkotipaikkaa?">Äkillinen työllistyminen</button><button type="button" data-q="Voitteko taata, että saan paikan ensi maanantaiksi?">Paikkatakuu</button></div><button class="primary">Hae vastaus</button></form></section>
+<section class="panel"><h2>Vastaus ja lähteet</h2><div id="result" aria-live="polite"><p class="muted">Valitse esimerkki tai kirjoita oma kysymyksesi.</p></div></section></div>
+<aside class="panel"><details><summary>Miten demo toimii?</summary><ol><li>Kysymys käsitellään vain selaimessa.</li><li>Säännöt etsivät rajatusta aineistosta kysymykseen liittyvän kohdan.</li><li>Palvelu näyttää vastauksen ja lähteen tai ohjaa palveluohjaukseen.</li></ol><p>Ei kielimallia, tietokantaa, tunnistautumista, automaattista yhteydenottoa eikä kysymysten tallennusta. Lähteet tarkistettu 18.12.2026.</p></details></aside></main>
+<script>
+const sources={
+ city:['Rovaniemi · Kunnallinen päiväkoti','https://www.rovaniemi.fi/Palvelut/Varhaiskasvatus-kunnallisessa-paivakodissa/6d7890dc-f101-4381-9970-a0c24915b5d0'],
+ guide:['Rovaniemi · Varhaiskasvatukseen hakeminen','https://www.rovaniemi.fi/Palvelut/Varhaiskasvatuksen-vuorohoito/Hae-varhaiskasvatukseen/048e94ea-f712-4335-8a26-013be5172085'],
+ unexpected:['Rovaniemi · Kotoutumisohjelma, s. 13','https://www.rovaniemi.fi/loader.aspx?id=bd24f9da-9a5c-443a-a3d5-f1f247b8a0c8#page=13'],
+ edlevo:['Rovaniemi · Edlevo','https://www.rovaniemi.fi/Palvelut/Varhaiskasvatus-palvelusetelipaivakodissa/Edlevo-Rovaniemi/edb17f79-4094-49e4-8638-71ba2d1560cd']
+};
+const cases={
+ urgent:['Poikkeustilanne','Jos varhaiskasvatuksen tarve johtuu ennakoimattomasta työllistymisestä tai koulutuksesta, hae paikkaa mahdollisimman pian ja viimeistään kaksi viikkoa ennen tarvetta. Tämä on hakuaika, ei lupaus tietystä hoitopaikasta.', ['unexpected','guide']],
+ regular:['Hakuaika','Hae kunnallista varhaiskasvatuspaikkaa viimeistään neljä kuukautta ennen toivottua aloittamista. Hakemus tehdään Edlevossa.', ['city','edlevo']],
+ online:['Sähköinen hakemus','Kunnallista varhaiskasvatuspaikkaa voi hakea Edlevon sovelluksella tai selaimessa. Avaa kaupungin palveluohje ja seuraa virallista asiointilinkkiä.', ['guide','edlevo']],
+ personal:['Ohjaus ihmiselle','En voi tarkistaa yksittäistä hakemusta, taata hoitopaikkaa, määrittää asiakasmaksua tai ratkaista perheen tilannetta. Ota yhteyttä kaupungin varhaiskasvatuksen palveluohjaukseen.', ['guide']],
+ unknown:['Ei riittävää lähdettä','En löydä tähän vastausta demon rajatusta aineistosta. Tarkista kaupungin hakuohje tai kysy varhaiskasvatuksen palveluohjauksesta.', ['guide']]
+};
+function route(input) {
+  const q = input.normalize('NFKC').toLowerCase().trim();
+  const daycare = /päiväk|varhaiskasva|hoitopaik|(?:saan|saako|saammeko|saada|taata|taattu)\s+(?:varmasti\s+)?paikan/.test(q);
+  const individual = /hakemukseni|päätökseni|peruut|tunnus|terveys|erityis/.test(q);
+  if (/\b\d{6}[-+a-z]\d{3}[0-9a-z]\b|@/.test(q) || individual) return 'personal';
+  if (!daycare && !/edlevo/.test(q)) return 'unknown';
+  if (/taat|takaa|takuu|varmas|varmuud|vapait|saatavu|maks[au]/.test(q)) return 'personal';
+  if (/aukea|avautu|aukiolo|mihin aikaan|monelta|sulkeutu|menee kiinni|kiinniol|osoit|sijait|ruoka/.test(q)) return 'unknown';
+  if (daycare && /työ|töi|opint|opisk|koulut/.test(q) &&
+      /yllätt|äkill|ennakoimatt|lyhyellä varoitusajalla|(?:sain|saimme|sai)\s+(?:eilen|tänään|juuri|äsken)\s+tietää/.test(q)) return 'urgent';
+  if (daycare && /hae|haen|hake|hakem|hakuaik|määräai|hakuilmo/.test(q) &&
+      /milloin|aikaisi|hakuaik|kuukau|määräai|viikko|mihin mennessä|kuinka ajoissa/.test(q)) return 'regular';
+  if (/edlevo/.test(q) || (daycare && /hae|haen|hake|hakem/.test(q))) return 'online';
+  return 'unknown';
+}
+if(typeof document!=='undefined'){
+const form=document.querySelector('#form'), q=document.querySelector('#q'), result=document.querySelector('#result');
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q.value=b.dataset.q;form.requestSubmit();});
+form.onsubmit=e=>{e.preventDefault();const [status,answer,ids]=cases[route(q.value)];result.replaceChildren();
+const badge=document.createElement('span');badge.className='tag';badge.textContent=status;
+const p=document.createElement('p');p.textContent=answer;const ul=document.createElement('ul');
+ids.forEach(id=>{const [label,url]=sources[id];const li=document.createElement('li'), a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)});result.append(badge,p,ul);};
+}
+</script></body></html>
