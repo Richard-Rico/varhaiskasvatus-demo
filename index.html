@@ -1,11 +1,65 @@
 <!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Varhaiskasvatuksen neuvonta | Demo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#142d34;font:1rem/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 20px 46px}header{background:#123139;color:white;border-radius:22px;padding:clamp(24px,5vw,56px);margin-bottom:20px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.35em 0;letter-spacing:-.04em}h2{font-size:1.25rem;margin:0 0 12px}p{margin:.5em 0 1em}.tag{display:inline-block;background:#d7eee6;color:#124536;border-radius:99px;padding:4px 12px;font-size:.9rem;font-weight:650}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid #d5e0df;border-radius:16px;padding:22px}button{font:inherit;cursor:pointer;border:1px solid #94aaa9;border-radius:8px;background:#fff;color:#123139;padding:9px 13px}button:hover{background:#e8f4ef}button.primary{background:#175c4b;color:white;border-color:#175c4b;width:100%;font-weight:700;margin-top:8px}.examples{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}textarea{width:100%;min-height:110px;resize:vertical;font:inherit;padding:12px;border:1px solid #69837e;border-radius:8px;margin-top:5px}label,summary{font-weight:650}summary{cursor:pointer}a{color:#145944;text-underline-offset:3px}aside{margin-top:18px}li{margin:5px 0}.muted{color:#405c60;font-size:.93rem}header .muted{color:#c8dadb}:focus-visible{outline:3px solid #a34a15;outline-offset:3px}@media(max-width:720px){.cols{grid-template-columns:1fr}}
+:root{color-scheme:light;--ink:#221e41;--night:#272244;--paper:#f6f5f9;--muted:#514d64;--line:#dedbe7;--accent:#fa7f81;--link:#493482;--lav:#eeebf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap,main{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.14em}
+.skip{position:absolute;top:8px;left:8px;z-index:5;transform:translateY(-160%);background:#fff;padding:8px 12px}.skip:focus{transform:none}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{font-size:.875rem;letter-spacing:.015em;font-weight:780;display:flex;align-items:center;gap:10px}
+.wordmark::before{content:"";width:11px;height:11px;background:#b6234a;border-radius:50%;flex:none}
+.top a{font-size:.9rem;font-weight:700}
+.hero{background:var(--night);color:white;overflow:hidden}
+.hero .wrap{min-height:300px;position:relative;display:grid;grid-template-columns: minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:20px;padding-block:42px}
+.hero-copy{position:relative;z-index:1}
+.kicker{margin:0 0 10px;color:#ffd9dc;font-size:.81rem;font-weight:750;letter-spacing:.10em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.4vw,4.1rem);line-height:1.04;letter-spacing:-.05em;margin:0 0 16px;max-width:620px;overflow-wrap:anywhere}
+.lead{font-size:clamp(1rem,2vw,1.21rem);color:#edeaf6;max-width:48ch;margin:0}
+.hero svg{width:100%;height:auto;max-height:242px}
+main{padding-block:24px 44px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:#fff2f0;border:1px solid #f1cecb;border-radius:11px;padding:12px 16px;font-size:.9rem;margin:0 0 22px}
+.notice strong{color:#79243a}
+.cols{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:20px}
+.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(17px,3vw,30px)}
+.step{display:inline-grid;place-items:center;vertical-align:middle;border-radius:8px;background:var(--lav);color:#443276;width:30px;height:30px;font-size:.78rem;letter-spacing:.03em;margin-right:8px}
+h2{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.25;letter-spacing:-.02em;margin:0 0 16px}
+p{margin:.5em 0 1em}.muted{color:var(--muted);font-size:.9rem;margin:.5em 0}
+label,summary{font-weight:700}
+textarea{display:block;width:100%;min-height:88px;resize:vertical;font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #817990;border-radius:9px;margin-top:5px;background:#fff}
+textarea::placeholder{color:#635b74}
+button{font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:1px solid #a69ab8;border-radius:8px;background:#fff;color:#36285b;padding:7px 12px}
+button:hover{background:#f1edf9}
+button.primary{background:#3e2e68;color:white;border-color:#3e2e68;width:100%;font-weight:750;margin-top:8px}
+button.primary:hover{background:#2b204f}
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 6px}
+.examples button{font-size:.875rem;text-align:left}
+.example-label{font-size:.86rem;font-weight:750;margin:14px 0 0}
+#result{overflow-wrap:anywhere;padding:16px;background:#f7f5fb;border:1px solid #e6e0ef;border-radius:10px;min-height:96px}
+#result p:last-child{margin-bottom:0}
+#result ul{padding-inline-start:20px;margin-bottom:0}
+.tag{display:inline-block;background:var(--lav);color:#392875;border-radius:6px;padding:3px 9px;font-size:.85rem;font-weight:760}
+summary{cursor:pointer}aside{margin-top:20px}li{margin:5px 0}
+.footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.88rem}
+.footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+:focus-visible{outline:3px solid #74294f;outline-offset:3px}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.wrap,main{width:calc(100% - 32px)}.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:30px}.hero svg{display:none}.top .wrap{min-height:56px}.top .wrap a{font-size:.82rem}}
+@media(max-width:370px){.wordmark{font-size:.8rem}h1{font-size:1.77rem}.notice{padding-inline:11px}.example-label{margin-top:12px}}
 </style></head>
-<body><main><header><span class="tag">Epävirallinen haastatteludemo</span><h1>Varhaiskasvatuksen neuvonta</h1><p>Rovaniemi · Kunnallisen päiväkotipaikan hakeminen</p><p class="muted">Julkisiin lähteisiin perustuva sääntöpohjainen prototyyppi. Ei kaupungin palvelu eikä tee päätöksiä.</p></header>
-<div class="cols"><section class="panel"><h2>Kysy hakemisesta</h2><form id="form"><label for="q">Kysymys suomeksi</label><textarea id="q" maxlength="400" required placeholder="Milloin päiväkotipaikkaa pitää hakea?"></textarea><p class="muted">Käytä kuvitteellista esimerkkiä. Älä syötä henkilötietoja.</p><div class="examples"><button type="button" data-q="Milloin päiväkotipaikkaa pitää hakea?">Tavallinen haku</button><button type="button" data-q="Sain yllättäen töitä. Milloin haen päiväkotipaikkaa?">Äkillinen työllistyminen</button><button type="button" data-q="Voitteko taata, että saan paikan ensi maanantaiksi?">Paikkatakuu</button></div><button class="primary">Hae vastaus</button></form></section>
-<section class="panel"><h2>Vastaus ja lähteet</h2><div id="result" aria-live="polite"><p class="muted">Valitse esimerkki tai kirjoita oma kysymyksesi.</p></div></section></div>
-<aside class="panel"><details><summary>Miten demo toimii?</summary><ol><li>Kysymys käsitellään vain selaimessa.</li><li>Säännöt etsivät rajatusta aineistosta kysymykseen liittyvän kohdan.</li><li>Palvelu näyttää vastauksen ja lähteen tai ohjaa palveluohjaukseen.</li></ol><p>Ei kielimallia, tietokantaa, tunnistautumista, automaattista yhteydenottoa eikä kysymysten tallennusta. Lähteet tarkistettu 18.12.2026.</p></details></aside></main>
+<body>
+<a class="skip" href="#asiointi">Siirry sisältöön</a>
+<div class="top"><div class="wrap"><span class="wordmark">Varhaiskasvatusdemo</span><a href="#tietoa">Tietoa demosta</a></div></div>
+<header class="hero"><div class="wrap">
+<div class="hero-copy"><p class="kicker">Rovaniemi · Itsenäinen prototyyppi</p><h1>Varhaiskasvatuksen neuvonta</h1><p class="lead">Selvitä, milloin ja miten haet kunnallista päiväkotipaikkaa Rovaniemellä.</p></div>
+<svg viewBox="0 0 440 250" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#382d5c"/><stop offset="1" stop-color="#4f406b"/></linearGradient><clipPath id="frame"><rect x="4" y="4" width="432" height="242" rx="22"/></clipPath></defs><g clip-path="url(#frame)"><rect x="4" y="4" width="432" height="242" fill="url(#sky)"/><circle cx="342" cy="68" r="44" fill="#fa8988"/><path d="M4 175L93 112l64 36 73-64 91 61 47-24 68 45v80H4z" fill="#897aa4"/><path d="M4 199l84-27 56 13 67-30 70 14 67-38 88 34v81H4z" fill="#c6bed7"/><path d="M4 206c99-20 174-27 252 5 62 25 113-9 180-26v61H4z" fill="#f3eef5"/><path d="M96 223l40-46 40 46zm210 3 28-36 29 36z" fill="#51456e"/><path d="M121 240v-27h30v27m175-1v-20h17v20" fill="#51456e"/><path d="M130 221h10v10h-10z" fill="#f6a0a1"/><circle cx="67" cy="57" r="2" fill="#f5edf6"/><circle cx="115" cy="79" r="3" fill="#f5edf6"/><circle cx="192" cy="44" r="2" fill="#f5edf6"/></g><rect x="4.5" y="4.5" width="431" height="241" rx="21.5" fill="none" stroke="#9587ab"/></svg>
+</div></header>
+<main id="asiointi">
+<p class="notice"><span><strong>Epävirallinen demo.</strong> Ei Rovaniemen kaupungin palvelu eikä tee päätöksiä.</span></p>
+<div class="cols"><section class="panel"><h2><span class="step" aria-hidden="true">01</span> Kysy hakemisesta</h2><form id="form"><label for="q">Kysymys suomeksi</label><textarea id="q" maxlength="400" required placeholder="Milloin päiväkotipaikkaa pitää hakea?"></textarea><p class="muted">Käytä kuvitteellista esimerkkiä. Älä syötä henkilötietoja.</p><p class="example-label">Tai kokeile esimerkkiä</p><div class="examples"><button type="button" data-q="Milloin päiväkotipaikkaa pitää hakea?">Tavallinen haku</button><button type="button" data-q="Sain yllättäen töitä. Milloin haen päiväkotipaikkaa?">Äkillinen työllistyminen</button><button type="button" data-q="Voitteko taata, että saan paikan ensi maanantaiksi?">Paikkatakuu</button></div><button class="primary">Hae vastaus</button></form></section>
+<section class="panel"><h2><span class="step" aria-hidden="true">02</span> Vastaus ja lähteet</h2><div id="result" aria-live="polite"><p class="muted">Valitse esimerkki tai kirjoita oma kysymyksesi.</p></div></section></div>
+<aside class="panel" id="tietoa"><details><summary>Miten demo toimii?</summary><ol><li>Kysymys käsitellään vain selaimessa.</li><li>Avainsanat ohjaavat kysymyksen valmiiseen vastaukseen; demo ei hae asiakirjoja reaaliajassa.</li><li>Palvelu näyttää vastauksen ja lähteen tai ohjaa palveluohjaukseen.</li></ol><p>Ei kielimallia, tietokantaa, tunnistautumista, automaattista yhteydenottoa eikä kysymysten tallennusta. Lähteet tarkistettu 18.12.2026.</p></details></aside></main><footer class="footer"><div class="wrap"><span>Varhaiskasvatusdemo · Epävirallinen</span><a href="https://www.rovaniemi.fi/Palvelut/Varhaiskasvatuksen-vuorohoito/Hae-varhaiskasvatukseen/048e94ea-f712-4335-8a26-013be5172085">Kaupungin virallinen hakuohje ↗</a></div></footer>
 <script>
 const sources={
  city:['Rovaniemi · Kunnallinen päiväkoti','https://www.rovaniemi.fi/Palvelut/Varhaiskasvatus-kunnallisessa-paivakodissa/6d7890dc-f101-4381-9970-a0c24915b5d0'],
